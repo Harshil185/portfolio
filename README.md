@@ -1,75 +1,92 @@
-# React + TypeScript + Vite
+# Harshil Dholakiya — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS** to showcase my backend engineering projects, microservices experience, and technical stack.
 
-Currently, two official plugins are available:
+**Live Site:** https://harshil-dholakiya.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Mobile-First Responsive UI:** Clean dark developer theme with a sticky navbar and mobile drawer menu.
+- **Data-Driven Architecture:** All profile details, skills, projects, and experience live in `src/data/portfolio.ts` for fast updates.
+- **Live Backend Project Showcase:** Direct links to interactive Swagger API docs and GitHub repositories for LinkPulse, HookRelay, FlagForge, RateShield, and DocuPulse.
+- **Serverless Contact Form:** Powered by Web3Forms with zero backend maintenance.
+- **SEO & Social Preview Ready:** Configured Open Graph meta tags for clean link previews on LinkedIn and messaging apps.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React, TypeScript, Vite
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React & custom inline SVGs
+- **Contact Form:** Web3Forms
+- **Hosting:** Vercel (auto-deployed from `main`)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+portfolio/
+├── public/
+│   └── resume.pdf           # Downloadable resume
+├── src/
+│   ├── components/
+│   │   ├── Navbar.tsx       # Sticky responsive navigation + mobile menu
+│   │   ├── Hero.tsx         # Intro, CTA buttons, social links
+│   │   ├── Skills.tsx       # Categorized backend & DevOps tech stack
+│   │   ├── Projects.tsx     # Featured backend APIs with live Swagger links
+│   │   ├── Experience.tsx   # Work history & education
+│   │   ├── Contact.tsx      # Direct contact + Web3Forms form
+│   │   └── Footer.tsx       # Copyright & back-to-top link
+│   ├── data/
+│   │   └── portfolio.ts     # Centralized portfolio content
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Run Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Clone the repository**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone [https://github.com/Harshil185/portfolio.git](https://github.com/Harshil185/portfolio.git)
+cd portfolio
 ```
+
+2. **Install dependencies**
+
+```bash
+npm install
+```
+
+3. **Configure environment variables**
+
+Create a `.env.local` file in the root directory:
+
+```env
+VITE_WEB3FORMS_KEY=your_web3forms_access_key
+```
+
+4. **Start the development server**
+
+```bash
+npm run dev
+```
+
+5. **Build for production**
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment
+
+Deployed on **Vercel**. Every merge into `main` triggers an automatic production build (`npm run build` -> `dist/`). Make sure `VITE_WEB3FORMS_KEY` is added under **Vercel Project Settings -> Environment Variables**.
+
+## Connect With Me
+
+- **Portfolio:** [harshil-dholakiya.vercel.app](https://harshil-dholakiya.vercel.app/)
+- **GitHub:** [github.com/Harshil185](https://github.com/Harshil185)
+- **LinkedIn:** [linkedin.com/in/harshildholakiya](https://www.linkedin.com/in/harshildholakiya)
+- **Email:** harshil0518@gmail.com
