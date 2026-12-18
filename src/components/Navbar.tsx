@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
 const navLinks = [
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Experience', to: '/experience' },
+  { label: 'Skills', to: '/skills' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {
@@ -18,23 +19,26 @@ export function Navbar() {
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   }, [dark]);
 
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-sm font-medium transition ${
+      isActive
+        ? 'text-emerald-500 dark:text-emerald-400'
+        : 'text-slate-600 hover:text-emerald-500 dark:text-slate-300 dark:hover:text-emerald-400'
+    }`;
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <a href="#" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+        <Link to="/" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
           Harshil<span className="text-emerald-500 dark:text-emerald-400">.dev</span>
-        </a>
+        </Link>
 
         {/* Desktop Links */}
         <div className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-slate-600 transition hover:text-emerald-500 dark:text-slate-300 dark:hover:text-emerald-400"
-            >
+            <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
-            </a>
+            </NavLink>
           ))}
           <button
             onClick={() => setDark(!dark)}
@@ -77,14 +81,14 @@ export function Navbar() {
         <div className="border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950 md:hidden">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <NavLink
+                key={link.to}
+                to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className="text-sm font-medium text-slate-600 hover:text-emerald-500 dark:text-slate-300 dark:hover:text-emerald-400"
+                className={linkClass}
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
             <a
               href={profile.resumeUrl}

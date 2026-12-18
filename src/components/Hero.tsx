@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { ArrowDown, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { profile } from '../data/portfolio';
+import { Link } from 'react-router-dom';
 
 function GithubIcon() {
   return (
@@ -18,6 +20,19 @@ function LinkedinIcon() {
 }
 
 export function Hero() {
+  const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isPhotoOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsPhotoOpen(false);
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isPhotoOpen]);
+
   return (
     <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-12 md:py-24">
       <div className="order-2 md:order-1 md:col-span-8">
@@ -46,23 +61,6 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
-            View My Projects <ArrowDown size={16} />
-          </a>
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-500 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
-          >
-            <FileText size={16} /> Download Resume
-          </a>
-        </div>
-
         <div className="mt-6 flex items-center gap-5 text-slate-500 dark:text-slate-400">
           <a
             href={profile.github}
@@ -83,15 +81,64 @@ export function Hero() {
             <LinkedinIcon />
           </a>
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+          >
+            View My Projects <ArrowDown size={16} />
+          </Link>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-500 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+          >
+            <FileText size={16} /> Download Resume
+          </a>
+        </div>
       </div>
 
       <div className="order-1 flex justify-center md:order-2 md:col-span-4 md:justify-end">
-        <img
-          src={profile.photo}
-          alt={profile.name}
-          className="h-48 w-48 rounded-full border-4 border-emerald-500/30 object-cover shadow-xl sm:h-60 sm:w-60"
-        />
+        <button
+          type="button"
+          onClick={() => setIsPhotoOpen(true)}
+          aria-label={`View a larger photo of ${profile.name}`}
+          className="cursor-zoom-in rounded-full transition-transform duration-300 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
+        >
+          <img
+            src={profile.photo}
+            alt={profile.name}
+            className="h-48 w-48 rounded-full border-4 border-emerald-500/30 object-cover shadow-xl sm:h-60 sm:w-60"
+          />
+        </button>
       </div>
+
+      {/* {isPhotoOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo of ${profile.name}`}
+          onClick={() => setIsPhotoOpen(false)}
+          className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/80 p-6"
+        >
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setIsPhotoOpen(false)}
+            className="absolute top-5 right-5 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Close
+          </button>
+          <img
+            src={profile.photo}
+            alt={profile.name}
+            onClick={(event) => event.stopPropagation()}
+            className="max-h-[85vh] max-w-[90vw] cursor-default rounded-xl object-contain shadow-2xl"
+          />
+        </div>
+      )} */}
     </section>
   );
 }
