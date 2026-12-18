@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, Code2, ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolio';
 
-export function Projects() {
-  const [showAll, setShowAll] = useState(false);
+interface ProjectsProps {
+  showAll?: boolean;
+}
+
+export function Projects({ showAll = false }: ProjectsProps) {
   const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
   return (
@@ -11,20 +14,20 @@ export function Projects() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Featured Projects
+            {showAll ? 'All Projects' : 'Featured Projects'}
           </h2>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
             Production-style backend services deployed live with interactive Swagger API docs.
           </p>
         </div>
 
-        {projects.length > 3 && (
-          <button
-            onClick={() => setShowAll(!showAll)}
+        {!showAll && projects.length > 3 && (
+          <Link
+            to="/projects"
             className="text-sm font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
           >
-            {showAll ? 'Show Featured Only' : `View All (${projects.length})`}
-          </button>
+            View All ({projects.length}) &rarr;
+          </Link>
         )}
       </div>
 
@@ -32,11 +35,10 @@ export function Projects() {
         {visibleProjects.map((project) => (
           <article
             key={project.title}
-            className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-emerald-500/50 dark:border-slate-800 dark:bg-slate-900/60"
+            className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-emerald-500/50 dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-none"
           >
             <div>
-              {/* 16:9 Project Banner */}
-              {'image' in project && typeof project.image === 'string' && project.image !== '' && (
+              {'image' in project && project.image && (
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" className="block overflow-hidden">
                   <img
                     src={project.image}
