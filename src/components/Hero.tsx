@@ -1,4 +1,4 @@
-import { Mail, FileText, ArrowDown } from 'lucide-react';
+import { ArrowDown, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
 function GithubIcon() {
@@ -19,49 +19,78 @@ function LinkedinIcon() {
 
 export function Hero() {
   return (
-    <section className="mx-auto flex min-h-[82vh] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6">
-      <p className="mb-3 text-sm font-semibold tracking-wider text-emerald-400 uppercase">
-        Available for Backend Roles & Freelance
-      </p>
-      <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-        Hi, I&apos;m {profile.name}
-      </h1>
-      <h2 className="mt-3 text-xl font-medium text-slate-300 sm:text-2xl">
-        {profile.role}
-      </h2>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-        {profile.tagline}
-      </p>
+    <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-12 md:py-24">
+      <div className="order-2 md:order-1 md:col-span-8">
+        <p className="mb-3 text-sm font-semibold tracking-wider text-emerald-500 uppercase dark:text-emerald-400">
+          Available for Backend Roles &amp; Freelance
+        </p>
+        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+          Hi, I&apos;m {profile.name}
+        </h1>
+        <h2 className="mt-3 text-xl font-medium text-slate-700 sm:text-2xl dark:text-slate-300">
+          {profile.role}
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
+          {profile.tagline}
+        </p>
 
-      {/* Action Buttons */}
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <a
-          href="#projects"
-          className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-        >
-          View Projects <ArrowDown size={16} />
-        </a>
-        <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-400"
-        >
-          <FileText size={16} /> Download Resume
-        </a>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+          <a href={`tel:${profile.phone}`} className="inline-flex items-center gap-2 hover:text-emerald-500">
+            <Phone size={15} className="text-emerald-500" /> {profile.phone}
+          </a>
+          <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-emerald-500">
+            <Mail size={15} className="text-emerald-500" /> {profile.email}
+          </a>
+          <span className="inline-flex items-center gap-2">
+            <MapPin size={15} className="text-emerald-500" /> {profile.location}
+          </span>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+          >
+            View My Projects <ArrowDown size={16} />
+          </a>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-500 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+          >
+            <FileText size={16} /> Download Resume
+          </a>
+        </div>
+
+        <div className="mt-6 flex items-center gap-5 text-slate-500 dark:text-slate-400">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-slate-900 dark:hover:text-white"
+            aria-label="GitHub"
+          >
+            <GithubIcon />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-slate-900 dark:hover:text-white"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon />
+          </a>
+        </div>
       </div>
 
-      {/* Social Links */}
-      <div className="mt-8 flex items-center gap-5 text-slate-400">
-        <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="GitHub">
-          <GithubIcon />
-        </a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="LinkedIn">
-          <LinkedinIcon />
-        </a>
-        <a href={`mailto:${profile.email}`} className="hover:text-white" aria-label="Email">
-          <Mail size={22} />
-        </a>
+      <div className="order-1 flex justify-center md:order-2 md:col-span-4 md:justify-end">
+        <img
+          src={profile.photo}
+          alt={profile.name}
+          className="h-48 w-48 rounded-full border-4 border-emerald-500/30 object-cover shadow-xl sm:h-60 sm:w-60"
+        />
       </div>
     </section>
   );
