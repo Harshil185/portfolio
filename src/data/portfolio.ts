@@ -1,7 +1,9 @@
 export const profile = {
   name: 'Harshil Dholakiya',
   role: 'Backend Developer (Node.js · NestJS · TypeScript)',
-  location: 'Gujarat, India',
+  location: 'Navsari, Gujarat, India',
+  phone: '+91 6351815278',
+  photo: '/profile.jpeg',
   tagline:
     'I build scalable APIs, event-driven microservices, and resilient backend systems with Node.js, TypeScript, PostgreSQL, MongoDB, and Redis.',
   email: 'harshil0518@gmail.com',
@@ -37,6 +39,7 @@ export const projects = [
     tech: ['Node.js', 'Express', 'TypeScript', 'MongoDB', 'Zod'],
     githubUrl: 'https://github.com/Harshil185/linkpulse-be',
     liveUrl: 'https://linkpulse-be.onrender.com/docs',
+    image: 'https://raw.githubusercontent.com/Harshil185/linkpulse-be/main/public/banner.png',
   },
   {
     title: 'HookRelay',
@@ -45,6 +48,7 @@ export const projects = [
     tech: ['Node.js', 'TypeScript', 'HMAC-SHA256', 'Swagger'],
     githubUrl: 'https://github.com/Harshil185/hookrelay-be',
     liveUrl: 'https://hookrelay-be.onrender.com/docs',
+    image: 'https://raw.githubusercontent.com/Harshil185/hookrelay-be/main/public/banner.png',
   },
   {
     title: 'FlagForge',
@@ -53,6 +57,7 @@ export const projects = [
     tech: ['Node.js', 'TypeScript', 'REST API', 'Swagger'],
     githubUrl: 'https://github.com/Harshil185',
     liveUrl: 'https://flagforge-be.onrender.com/docs',
+    image: 'https://raw.githubusercontent.com/Harshil185/flagforge-be/main/public/banner.png',
   },
   {
     title: 'RateShield',
@@ -61,6 +66,7 @@ export const projects = [
     tech: ['Node.js', 'TypeScript', 'Redis', 'REST API'],
     githubUrl: 'https://github.com/Harshil185',
     liveUrl: 'https://rateshield-be.onrender.com/docs',
+    image: 'https://raw.githubusercontent.com/Harshil185/rateshield-be/main/public/banner.png',
   },
   {
     title: 'DocuPulse',
@@ -69,6 +75,7 @@ export const projects = [
     tech: ['Node.js', 'TypeScript', 'Swagger'],
     githubUrl: 'https://github.com/Harshil185',
     liveUrl: 'https://docupulse-be.onrender.com/docs',
+    image: 'https://raw.githubusercontent.com/Harshil185/docupulse-be/main/public/banner.png',
   },
 ];
 
