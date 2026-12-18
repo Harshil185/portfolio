@@ -1,3 +1,5 @@
+![og-banner.png](./public/og-banner.png)
+
 # Harshil Dholakiya — Developer Portfolio
 
 A responsive developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS** to showcase my backend engineering projects, microservices experience, and technical stack.
