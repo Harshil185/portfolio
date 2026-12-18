@@ -29,8 +29,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link to="/" className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-          Harshil<span className="text-emerald-500 dark:text-emerald-400">.dev</span>
+        <Link to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          {/* <img src="/logo.png" alt="Harshil.dev logo" className="h-7 w-7 rounded-md" /> */}
+          <img
+            src="/logo.svg"
+            alt="Harshil.dev logo"
+            className="h-8 w-8 transition-transform duration-200 group-hover:scale-105"
+          />
+          <span>
+            Harshil<span className="text-emerald-500 dark:text-emerald-400">.dev</span>
+          </span>
         </Link>
 
         {/* Desktop Links */}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="rim" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="accent" x1="31" y1="20" x2="49" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 14) rotate(45) scale(34)">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="squircle">
+      <rect x="2" y="2" width="60" height="60" rx="15" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.6" />
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glow)" clip-path="url(#squircle)" />
+
+  
+  <path d="M31 20 H37.5 C44.5 20 48.5 25 48.5 32 C48.5 39 44.5 44 37.5 44 H31" stroke="url(#accent)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <path d="M16 20 V44 M31 20 V44 M16 32 H31" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <circle cx="51" cy="15" r="2.6" fill="#34d399" />
+</svg>
