@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Mail, MapPin, Send } from 'lucide-react';
+import { BackToHomeLink } from './BackToHomeLink';
 import { profile } from '../data/portfolio';
 
 function LinkedinIcon() {
@@ -17,7 +18,11 @@ function LinkedinIcon() {
   );
 }
 
-export function Contact() {
+interface ContactProps {
+  showBackLink?: boolean;
+}
+
+export function Contact({ showBackLink = false }: ContactProps) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -53,12 +58,17 @@ export function Contact() {
 
   return (
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
-      <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-        Get In Touch
-      </h2>
-      <p className="mt-2 text-slate-600 dark:text-slate-400">
-        Open to full-time Node.js/NestJS backend roles and freelance API projects.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Get In Touch
+          </h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-400">
+            Open to full-time Node.js/NestJS backend roles and freelance API projects.
+          </p>
+        </div>
+        {showBackLink && <BackToHomeLink />}
+      </div>
 
       <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
         {/* Direct Contact Details */}
@@ -72,7 +82,7 @@ export function Contact() {
           <div className="space-y-3 pt-2 text-sm text-slate-700 dark:text-slate-300">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-3 hover:text-emerald-600 dark:hover:text-emerald-400"
+              className="flex items-center gap-3 transition hover:text-emerald-600 active:text-emerald-600 focus-visible:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:hover:text-emerald-400 dark:active:text-emerald-400 dark:focus-visible:text-emerald-400"
             >
               <Mail size={18} className="text-emerald-500 dark:text-emerald-400" />
               {profile.email}
@@ -85,7 +95,7 @@ export function Contact() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 hover:text-emerald-600 dark:hover:text-emerald-400"
+              className="flex items-center gap-3 transition hover:text-emerald-600 active:text-emerald-600 focus-visible:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:hover:text-emerald-400 dark:active:text-emerald-400 dark:focus-visible:text-emerald-400"
             >
               <LinkedinIcon />
               linkedin.com/in/harshildholakiya
@@ -143,7 +153,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 active:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:opacity-60"
           >
             <Send size={16} />
             {status === 'sending' ? 'Sending...' : 'Send Message'}

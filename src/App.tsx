@@ -20,9 +20,9 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <Experience />
+      <Experience showAll={false} />
       <Skills />
-      <Projects />
+      <Projects showAll={false} />
       <Contact />
     </>
   );
@@ -37,10 +37,10 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/experience" element={<Experience />} />
-            <Route path="/skills" element={<Skills />} />
+            <Route path="/experience" element={<Experience showAll />} />
+            <Route path="/skills" element={<Skills showBackLink />} />
             <Route path="/projects" element={<Projects showAll />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/contact" element={<Contact showBackLink />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
