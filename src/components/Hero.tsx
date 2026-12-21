@@ -50,10 +50,16 @@ export function Hero() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
-          <a href={`tel:${profile.phone}`} className="inline-flex items-center gap-2 hover:text-emerald-500">
+          <a
+            href={`tel:${profile.phone}`}
+            className="inline-flex items-center gap-2 transition hover:text-emerald-500 active:text-emerald-500 focus-visible:text-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+          >
             <Phone size={15} className="text-emerald-500" /> {profile.phone}
           </a>
-          <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-emerald-500">
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 transition hover:text-emerald-500 active:text-emerald-500 focus-visible:text-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+          >
             <Mail size={15} className="text-emerald-500" /> {profile.email}
           </a>
           <span className="inline-flex items-center gap-2">
@@ -66,7 +72,7 @@ export function Hero() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-slate-900 dark:hover:text-white"
+            className="rounded-sm transition hover:text-slate-900 active:text-slate-900 focus-visible:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:hover:text-white dark:active:text-white dark:focus-visible:text-white"
             aria-label="GitHub"
           >
             <GithubIcon />
@@ -75,7 +81,7 @@ export function Hero() {
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-slate-900 dark:hover:text-white"
+            className="rounded-sm transition hover:text-slate-900 active:text-slate-900 focus-visible:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:hover:text-white dark:active:text-white dark:focus-visible:text-white"
             aria-label="LinkedIn"
           >
             <LinkedinIcon />
@@ -85,7 +91,7 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 active:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
           >
             View My Projects <ArrowDown size={16} />
           </Link>
@@ -93,7 +99,7 @@ export function Hero() {
             href={profile.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-500 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-500 active:border-emerald-500 active:text-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-slate-700 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400 dark:active:border-emerald-400 dark:active:text-emerald-400"
           >
             <FileText size={16} /> Download Resume
           </a>
@@ -105,7 +111,7 @@ export function Hero() {
           type="button"
           onClick={() => setIsPhotoOpen(true)}
           aria-label={`View a larger photo of ${profile.name}`}
-          className="cursor-zoom-in rounded-full transition-transform duration-300 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
+          className="cursor-zoom-in rounded-full transition-transform duration-300 hover:scale-110 active:scale-110 focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
         >
           <img
             src={profile.photo}

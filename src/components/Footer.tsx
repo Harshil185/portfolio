@@ -10,7 +10,7 @@ export function Footer() {
         </p>
         <a
           href="#"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 transition hover:text-emerald-600 active:text-emerald-600 focus-visible:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:text-slate-300 dark:hover:text-emerald-400 dark:active:text-emerald-400 dark:focus-visible:text-emerald-400"
         >
           Back to top <ArrowUp size={14} />
         </a>
