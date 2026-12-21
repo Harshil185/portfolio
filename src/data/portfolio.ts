@@ -41,25 +41,6 @@ export const profile = {
   resumeUrl: '/resume.pdf', // Put your resume.pdf inside the public/ folder
 };
 
-export const skillGroups = [
-  {
-    title: 'Backend & Frameworks',
-    skills: ['Node.js', 'TypeScript', 'NestJS', 'Express.js', 'Fastify', 'REST & GraphQL'],
-  },
-  {
-    title: 'Databases & Caching',
-    skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'TypeORM'],
-  },
-  {
-    title: 'Queues & Real-Time',
-    skills: ['BullMQ', 'Socket.io', 'Webhooks', 'Microservices'],
-  },
-  {
-    title: 'DevOps & Testing',
-    skills: ['Docker', 'GitHub Actions', 'AWS S3', 'Jest', 'k6', 'Prometheus', 'Swagger'],
-  },
-];
-
 // First 3 pinned repos appear on the Home page; all projects appear on /projects.
 export const projects: ProjectItem[] = [
   {
