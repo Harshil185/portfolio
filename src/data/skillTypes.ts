@@ -1,5 +1,6 @@
 export type SkillCategory =
   | 'Backend & Frameworks'
+  | 'Frontend & UI'
   | 'Databases & Caching'
   | 'Architecture & Security'
   | 'Queues, DevOps & Testing';

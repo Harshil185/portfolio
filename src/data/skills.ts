@@ -21,6 +21,11 @@ const experienceReference: SkillItem['usedIn'][number] = {
   to: '/experience',
 };
 
+const portfolioReferences: SkillItem['usedIn'] = [
+  { label: 'Portfolio repo', href: 'https://github.com/Harshil185/portfolio' },
+  { label: 'Live portfolio', href: 'https://harshil-dholakiya.vercel.app/' },
+];
+
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Backend & Frameworks',
@@ -80,6 +85,39 @@ export const skillGroups: SkillGroup[] = [
         tier: 'Core',
         proof: 'I have built and maintained REST APIs across production services and personal projects.',
         usedIn: [experienceReference, ...projectReferences('LinkPulse')],
+      },
+    ],
+  },
+  {
+    title: 'Frontend & UI',
+    skills: [
+      {
+        name: 'React',
+        category: 'Frontend & UI',
+        tier: 'Working Knowledge',
+        proof: 'I built this portfolio with React components and interactive state.',
+        usedIn: portfolioReferences,
+      },
+      {
+        name: 'HTML5',
+        category: 'Frontend & UI',
+        tier: 'Working Knowledge',
+        proof: 'I studied HTML fundamentals during my computer science coursework.',
+        usedIn: portfolioReferences,
+      },
+      {
+        name: 'CSS3',
+        category: 'Frontend & UI',
+        tier: 'Working Knowledge',
+        proof: 'I studied CSS fundamentals and apply them to styling this portfolio.',
+        usedIn: portfolioReferences,
+      },
+      {
+        name: 'Tailwind CSS',
+        category: 'Frontend & UI',
+        tier: 'Working Knowledge',
+        proof: 'I use Tailwind CSS utility classes to style this responsive portfolio.',
+        usedIn: portfolioReferences,
       },
     ],
   },

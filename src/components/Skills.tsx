@@ -7,8 +7,8 @@ import {
   ExternalLink,
   Layers3,
   LayoutGrid,
+  Monitor,
   ShieldCheck,
-  UserRound,
   Workflow,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -28,6 +28,7 @@ const allSkills = skillGroups.flatMap((group) => group.skills);
 
 const categoryIcons = {
   'Backend & Frameworks': Code2,
+  'Frontend & UI': Monitor,
   'Databases & Caching': Database,
   'Architecture & Security': ShieldCheck,
   'Queues, DevOps & Testing': Workflow,
@@ -43,9 +44,9 @@ const stages: {
   {
     id: 'client-auth',
     title: 'Client & Auth',
-    description: 'Identity and access',
-    icon: UserRound,
-    skills: ['Passport', 'RBAC', 'JWT', 'OAuth'],
+    description: 'Client UI, identity, and access',
+    icon: Monitor,
+    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Passport', 'RBAC', 'JWT', 'OAuth'],
   },
   {
     id: 'api-services',
