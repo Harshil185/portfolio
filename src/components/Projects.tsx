@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Code2, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Clock3, Code2, ExternalLink } from 'lucide-react';
 import { BackToHomeLink } from './BackToHomeLink';
 import { projects } from '../data/portfolio';
 
@@ -20,6 +20,25 @@ export function Projects({ showAll = false }: ProjectsProps) {
           <p className="mt-2 text-slate-600 dark:text-slate-400">
             Production-style backend services deployed live with interactive Swagger API docs.
           </p>
+
+          <details className="group relative mt-3 w-fit">
+            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/8 px-3 py-1.5 text-xs font-medium text-amber-800 transition hover:border-amber-400/60 hover:bg-amber-400/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:text-amber-300">
+              <Clock3 size={13} aria-hidden="true" />
+              <span>Live demos may need a warm-up</span>
+              <ChevronDown
+                size={13}
+                className="transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div
+              role="note"
+              className="absolute left-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-amber-400/30 bg-white px-3.5 py-3 text-xs leading-relaxed text-slate-700 shadow-lg dark:bg-slate-900 dark:text-slate-300"
+            >
+              <span className="font-semibold text-slate-900 dark:text-white">Hosted on Render.</span>{' '}
+              The first request may take 30–50 seconds while the server starts.
+            </div>
+          </details>
         </div>
 
         {!showAll && projects.length > 3 && (
